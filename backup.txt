@@ -1,0 +1,105 @@
+/* DFS function to traverse through Raccoon City Police Department (represented as a graph) 
+   to find the Courtyard (the exit) if possible */
+bool escapeRPD(string jillsLocation, string roomNeedToReach,
+    int jillsHealth, unordered_map <string, list <string>> rpdMap ,
+    unordered_map <string, string> &predecessor,
+    unordered_map <string , int> &healthInRoom,
+    unordered_map <string , int> nemesisLocations)
+{
+    // Check rpdMap of current room to subtract/do nothing/add to Jill's health
+    jillsHealth -= nemesisLocations[jillsLocation];
+    
+    // Mark visted by reassigning in HealthInRoom with the new health calculated
+    healthInRoom[jillsLocation] = jillsHealth;
+
+    // We found path => return true
+    if (jillsLocation == roomNeedToReach && jillsHealth > 0)
+    {
+        // cout << 
+        // maybe push predecessor of court yard too?
+        // predecessor[roomNeedToReach] = jillsLocation;
+        return true;
+    } 
+        
+    // if health <= 0 return false 
+    else if (jillsHealth <= 0) return false;
+    
+    // iterate through all the current room's neighbors (using rpdMap) iteration guide in pdf 
+    for (auto neighbor = rpdMap[jillsLocation].begin();
+         neighbor != rpdMap[jillsLocation].end();
+         neighbor++)
+    {
+        //  maybe if (healthinRoom[neighbor] != 0) (didn't visit it yet)
+        //  or if (healthinRoom[neighbor] < new health calculated) (you can visit this room if you have more health than a different path, visit again might be different results)
+        if (healthInRoom[*neighbor] < jillsHealth)
+        {
+            // assign predecessor 
+            predecessor[*neighbor] = jillsLocation;
+
+            // go to neighbor (recursive call), pass in new health, location
+            if (escapeRPD(*neighbor, "Courtyard", jillsHealth, rpdMap, predecessor, healthInRoom, nemesisLocations))
+            {
+                cout << *neighbor << endl;
+                return true;
+            } 
+                
+        }
+    }
+
+    return false;
+}
+
+
+
+
+
+
+    for (auto neighbor = rpdMap[jillsLocation].begin();
+         neighbor != rpdMap[jillsLocation].end();
+         neighbor++)
+    {
+        // Can visit this room if you have more health than a previous path that visited this room/it was never visited
+        if (healthInRoom[*neighbor] < jillsHealth)
+        {
+            // Assign predecessor of this neighbor room as the current room 
+            predecessor[*neighbor] = jillsLocation;
+
+            // Go to neighbor room to check if there's a path there that leads to Courtyard 
+            if (escapeRPD(*neighbor, "Courtyard", jillsHealth, rpdMap, predecessor, healthInRoom, nemesisLocations))
+            {
+                // Found a valid path, output it to the screen
+                cout << *neighbor << endl;
+                return true;
+            } 
+                
+        }
+    }
+
+
+
+// rpdMap => string = Name of Room, list of strings, room adjacent to room we're on (stl linked list)
+// nemesisLocations => tells us which room nemesis is located (he can randomly appear in rooms), mark w integer if he's in there 
+// predecessor => 
+// helathInRoom => visited array, maps room to a number (store what health amount she had when she entered a room), as we visit them, we update values 
+// store max health from out of all paths that lead to that room
+
+// RPD.txt
+// list of edges
+// store into adjacency list (rpdMap)
+// from destination
+
+
+// nemesis file
+// tells you which rooms nemesis is located in 
+
+// main
+// pass files through command line arguments
+// have the recursive function, call it in main, 
+//      if return false when you on a current node and pick a neighbor, it led to false a scenario whereyou couldn't find a path 
+//      if a true is found, relay it back to main 
+// jillsLocation = int curr in class, start from "WestStairway1F"
+// roomNeedToReach = if jillLocation == roomNeedToReach and health > 0, we found path in end, pass in Courtyard
+// jillsHealth = how much health she has when arrive in room, whenever go to a new room, decrease/increase her health, start with 20
+// predecessor = whenever go to a new node, mark the predcessor of our destination
+// healthInRoom = your visited array, helps us find a path with better health outcomes
+// nemesisLocation = use the nemesis file to populate it
