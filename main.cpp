@@ -1,10 +1,3 @@
-/*
-    Name: Charlize Angeles, 5007982234, 1001, Assignment 8
-    Description: Program based on Resident Evil 3 where you have to find a path (using DFS & graph) for Jill to escape to the courtyard, escaping Nemesis 
-    Input: Map of the first floor of the Raccoon City Police Department (represented as a graph) & list of rooms where Nemesis are in
-    Output: The path took to go from WestStairway1F to the Courtyard or if there's no way to the Courtyard without dying (STARS)
-*/
-
 #include <iostream>
 #include <vector>
 #include <unordered_map>
